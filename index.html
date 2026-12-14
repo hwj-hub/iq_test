@@ -582,7 +582,7 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
     <li><b>수열 (5문항)</b> — 일정하게 더하기에서 시작해, 더하는 수가 커지는 수열, 두 수열이 번갈아 나오는 수열, 앞의 두 수를 더하는 수열까지.</li>
     <li><b>공간 지각 (5문항)</b> — 정사각형을 이어 붙인 도형을 45°씩 돌린 모양과 뒤집은 모양 구별하기.</li>
   </ul>
-  <p><b>점수 계산</b> — 문항마다 단계에 맞춰 난이도를 미리 정해 두고(라쉬 모형), 어떤 문제를 맞히고 틀렸는지로 가장 그럴듯한 능력값을 찾아 <b>IQ = 100 + 15 × 능력값</b>으로 바꿉니다. 그래서 같은 개수를 맞혀도 어려운 문제를 맞혔다면 점수가 조금 더 높습니다. 표시 범위는 60~145입니다.</p>
+  <p><b>점수 계산</b> — 문항마다 단계에 맞춰 난이도를 미리 정해 두고(라쉬 모형), 맞힌 개수로 가장 그럴듯한 능력값을 찾아 <b>IQ = 100 + 15 × 능력값</b>으로 바꿉니다. 문제지마다 단계 구성이 같아서, 같은 종류(정식·빠른)의 문제지라면 <b>맞힌 개수가 같으면 IQ도 같습니다</b>. 다만 위쪽 끝으로 갈수록 한 문제당 오르는 폭이 커집니다(정식 기준 10개 99 → 15개 119 → 20개 145). 표시 범위는 60~145입니다.</p>
   <p><b>한계</b> — 문항 난이도는 설계할 때 정한 값이고, 많은 사람의 응답으로 맞추는 <b>표준화</b>를 거치지 않았습니다. 나이별 기준도 없습니다. 그러니 이 점수는 「이런 문제를 얼마나 풀었나」를 IQ 눈금으로 보여 주는 재미·연습용 추정치로 봐 주세요.</p>
 </section>
 
@@ -617,7 +617,7 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
   <details><summary>문제 풀이는 어디서 보나요?</summary>
     <p>채점하면 결과 아래 「문제 풀이」에 모든 문제가 나와요. 문제를 누르면 내 답과 정답, 어떤 규칙인지 설명이 펼쳐집니다. 지난 결과를 다시 열어도 같은 문제지의 풀이를 볼 수 있어요.</p></details>
   <details><summary>점수는 어떻게 계산하나요? 맞힌 개수만 세나요?</summary>
-    <p>맞힌 개수가 가장 중요하지만, 어떤 단계의 문제를 맞혔는지도 봅니다. 쉬운 문제를 틀리고 어려운 문제를 맞힌 경우와 그 반대는 같은 개수여도 점수가 조금 달라요. 계산 방식은 위 「문제는 어떻게 만들었나요?」에 적었습니다.</p></details>
+    <p>네, 같은 종류의 문제지라면 맞힌 개수가 같으면 IQ도 같아요. 어떤 문제를 맞혔는지는 점수 대신 「영역별 맞힌 문제」와 「문제 풀이」에서 볼 수 있어요. 시간 제한을 끄고 풀었는지는 점수에 넣지 않고 결과 아래에 따로 적어 둡니다. 계산 방식은 위 「문제는 어떻게 만들었나요?」에 적었습니다.</p></details>
   <details><summary>답한 내용이 어디로 보내지나요?</summary>
     <p>어디로도 보내지 않습니다. 문제 만들기와 채점은 모두 이 브라우저 안에서 하고, 지난 결과는 이 기기의 브라우저 저장소에만 남습니다. 결과 링크에는 점수와 문제지 번호만 들어가고, 내가 고른 답은 들어가지 않아요.</p></details>
 </section>
@@ -1042,8 +1042,8 @@ function genSpa(R, lv) {
     for (let i = 0; i < 5; i++) opts.push({ a: ma[i], m: true });
   }
   const o = shuffle(R, opts), ans = o.findIndex(x => x.m === notRot);
-  why = notRot ? NUMS[ans] + '만 <b>뒤집은(거울에 비친) 모양</b>이에요. 나머지는 모두 돌리기만 한 모양이라, 종이 위에서 돌려 보면 왼쪽 도형과 똑같이 겹쳐요.'
-    : NUMS[ans] + '만 <b>돌리기만 한 모양</b>이에요. 나머지 다섯은 왼쪽 도형을 뒤집은 다음 돌린 모양이라 아무리 돌려도 겹치지 않아요.';
+  why = notRot ? NUMS[ans] + '만 <b>뒤집은(거울에 비친) 모양</b>이에요. 나머지는 모두 돌리기만 한 모양이라, 종이 위에서 돌려 보면 기준 도형과 똑같이 겹쳐요.'
+    : NUMS[ans] + '만 <b>돌리기만 한 모양</b>이에요. 나머지 다섯은 기준 도형을 뒤집은 다음 돌린 모양이라 아무리 돌려도 겹치지 않아요.';
   const stem = '<div class="spa">' + figSVG(cells, 0, false, dot, 'ref') + '<p class="spl">기준 도형</p></div>';
   return { area: 'spa', lv, prompt: notRot ? '기준 도형을 돌린 모양이 <u>아닌</u> 것은?' : '기준 도형을 돌리기만 한 모양은?',
     stem, opts: o.map(x => figSVG(cells, x.a, x.m, dot)), ans, why, fig: { cells, dot, o, notRot } };
@@ -1304,7 +1304,9 @@ function showResult(res, opt) {
 function tipsFor(res, best) {
   const t = [], b = best[0], w = best[best.length - 1];
   if (b && res.area[b][0] > 0) t.push('가장 잘한 영역은 <b>' + AREAS[b].n + '</b>이에요(' + res.area[b][0] + ' / ' + res.area[b][1] + ').');
-  if (w && w !== b && res.area[w][0] < res.area[w][1]) t.push('<b>' + AREAS[w].n + '</b>에서 가장 많이 틀렸어요. 아래 「문제 풀이」에서 틀린 문제의 규칙을 확인해 보세요.');
+  const wr = AREA_ORDER.filter(k => res.area[k]).map(k => [k, res.area[k][1] - res.area[k][0]]), mw = Math.max(0, ...wr.map(x => x[1]));
+  const worst = wr.filter(x => mw > 0 && x[1] === mw && x[0] !== b).map(x => x[0]);
+  if (worst.length && worst.length < wr.length) t.push('<b>' + worst.map(k => AREAS[k].n).join('·') + '</b>에서 가장 많이 틀렸어요(' + mw + '개). 아래 「문제 풀이」에서 틀린 문제의 규칙을 확인해 보세요.');
   if (res.area.pat && res.area.pat[0] < res.area.pat[1]) t.push('도형 패턴은 <b>가로줄 하나씩</b> 보면서 모양·개수·칠·방향 가운데 무엇이 바뀌는지 하나씩 지워 나가면 잘 풀려요.');
   if (res.area.spa && res.area.spa[0] < res.area.spa[1]) t.push('공간 문제는 도형의 <b>튀어나온 끝 하나</b>를 골라 기준 도형과 같은 쪽(시계 방향)에 있는지 보면 뒤집힌 모양을 찾기 쉬워요.');
   if (res.correct === res.total) t.push('모두 맞혔어요! 이 테스트로 잴 수 있는 위쪽 끝(145)에 가까워요. 더 정확한 수치는 전문 기관의 검사로만 알 수 있어요.');
