@@ -229,11 +229,10 @@ header{text-align:center;padding:16px 0 2px}
 .type p{margin:0;font-size:13.5px;font-weight:600;line-height:1.7;color:var(--muted)}
 .bars{display:grid;gap:12px;margin:6px 0 0}
 .bar .bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800}
-.bar .bt span{font-size:12px;font-weight:700;color:var(--muted)}
+.bar .bt span{flex:1;font-size:12px;font-weight:700;color:var(--muted)}
 .bar .bt b{font-variant-numeric:tabular-nums}
 .bar .tr{position:relative;height:12px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
 .bar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--bc,var(--lv0));transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar .tr::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--card);opacity:.9}
 .bnote{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
 .tips{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
 .tips li{position:relative;padding:10px 0 10px 34px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.65}
@@ -307,7 +306,6 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){.bar .tr i,.qbar i{transition:none}}
-.bar .tr::after{display:none}
 
 /* ══════════ IQ 테스트 전용 ══════════ */
 .opts2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 14px;padding:10px 12px;
